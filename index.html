@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varad Edke — GenAI engineer</title>
+<meta name="claude:search" content="A personal portfolio for a software engineer focused on generative AI and agentic systems. A rotating 3D DNA helix fills the first screen, and hovering its glowing points opens project cards. Below are project cards, a skills overview, a work timeline, awards and contact links, on a dark plum background with rose accents.">
+<meta name="description" content="Varad Edke — software engineer building agentic AI systems: RAG, tool calling, MCP, multi-agent workflows and production LLM apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#231529;--ink:#f6eef7;--mute:#b9a8c4;--rose:#ff8fa3;--dusk:#8f7aa8;--line:#3a2742}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:300;margin-bottom:28px}
+a{color:var(--rose)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:96px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+nav b{font-family:"Inter Tight";font-weight:600;font-size:18px;margin-right:auto}
+nav a{color:var(--mute);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+nav .cv{color:var(--bg);background:var(--rose);padding:8px 16px;border-radius:99px;font-weight:600}
+@media(max-width:700px){nav .hide{display:none}}
+</style>
+<nav><div class="wrap"><b>Varad Edke</b><a class="hide" href="#work">Work</a><a class="hide" href="#stack">Stack</a><a class="hide" href="#path">Experience</a><a class="hide" href="#contact">Contact</a><a class="cv" href="Varad_Edke_Resume.pdf" target="_blank" rel="noopener">Resume</a></div></nav>
+
+<style>
+.hero{position:relative;min-height:100svh;padding:64px 0 0;display:grid;align-items:center;overflow:hidden;background:radial-gradient(60% 70% at 70% 50%,#2c1835 0%,var(--bg) 70%)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;pointer-events:none}
+.hero .txt{pointer-events:auto;padding:40px 0}
+.hero p.k{color:var(--rose);font-weight:500;margin:0 0 18px}
+.hero h1{font-size:clamp(44px,6.6vw,84px);font-weight:300;letter-spacing:-.02em}
+.hero p.s{color:var(--mute);font-size:18px;max-width:34em;margin:24px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--rose)}
+#dna{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;cursor:grab}
+.hint{position:absolute;z-index:3;right:clamp(16px,4vw,40px);bottom:28px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:10px}
+.hint i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ff8fa355,0 0 18px #ff8fa3;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #ff8fa322,0 0 24px #ff8fa3}}
+@media(max-width:860px){.hero{align-items:start;padding-bottom:60svh}#dna{top:auto;height:62svh}.hint{bottom:14px}.hero .wrap{grid-template-columns:1fr}.hero .txt{padding:24px 0 0}.hero p.s{font-size:16px}}
+.card{position:absolute;z-index:5;width:min(340px,calc(100vw - 32px));background:#2a1a31f2;border:1px solid #ff8fa366;border-radius:16px;padding:20px;box-shadow:0 20px 60px #0009;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .18s,transform .18s;pointer-events:none}
+.card.on{opacity:1;transform:none;pointer-events:auto}
+.card small{color:var(--rose);font-weight:600}
+.card h3{font-size:24px;font-weight:500;margin:6px 0 10px}
+.card p{color:var(--mute);font-size:15px;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 14px}
+.tags li{font-size:13px;padding:3px 10px;border-radius:99px;background:#ffffff12;color:var(--ink)}
+.card a{font-weight:600;text-decoration:none}
+</style>
+<header class="hero" id="top">
+  <canvas id="dna" aria-label="Rotating DNA helix; each glowing point is one of Varad's projects. The same projects are listed in the Work section."></canvas>
+  <div class="wrap">
+    <div class="txt">
+      <p class="k">Software engineer · Agentic AI · Pune, India</p>
+      <h1>I build AI agents that make it to production.</h1>
+      <p class="s">6 years shipping secure, full-stack systems in TypeScript and Python, now focused on RAG, tool calling, MCP and multi-agent workflows that solve real business problems and get measured on outcomes.</p>
+      <div class="btns"><a class="btn p" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+  </div>
+  <p class="hint"><i></i><span>Hover a glowing point to open a project</span></p>
+  <div class="card" id="card" role="dialog" aria-live="polite"></div>
+</header>
+
+<style>
+#work{background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.proj{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.proj:hover{border-color:#ff8fa388}
+.proj small{color:var(--rose);font-weight:600}
+.proj h3{font-size:24px;font-weight:500;margin:8px 0 10px}
+.proj p{color:var(--mute);margin:0 0 16px;flex:1}
+.proj .lk{display:flex;gap:16px;font-weight:600}
+.proj .lk a{text-decoration:none}
+.lead{color:var(--mute);max-width:44em;margin:-12px 0 36px;font-size:17px}
+</style>
+<section id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lead">From a production support agent that won a company-wide award to platforms I am building now. Every point on the helix above is one of these.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#stack{background:var(--bg2)}
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row b{font-family:"Inter Tight";font-weight:500;font-size:20px}
+.row span{color:var(--mute)}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="stack"><div class="wrap">
+  <h2>What I work with</h2>
+  <div class="rows" id="rows"></div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 36px 28px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--rose);box-shadow:0 0 14px var(--rose)}
+.tl .d{color:var(--mute);font-size:14px}
+.tl h3{font-size:22px;font-weight:500;margin:4px 0 8px}
+.tl p{color:var(--mute);margin:0;max-width:52em}
+.aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:24px}
+.aw div{border-top:2px solid var(--rose);padding-top:14px}
+.aw b{display:block;font-family:"Inter Tight";font-weight:500;font-size:19px}
+.aw span{color:var(--mute);font-size:15px}
+</style>
+<section id="path"><div class="wrap">
+  <h2>Experience</h2>
+  <ol class="tl">
+    <li><span class="d">Oct 2023 – present · Pune</span><h3>Software Engineer, Jade Global</h3><p>Building on Kanverse.ai, an AI-powered document processing platform for enterprises. Shipped a production agentic support system (RAG, vector search, tool calls to Freshdesk) that cut average ticket resolution time, streamed long-running AI extraction to the UI, and delivered 5+ enterprise implementations integrated with customers' ERP systems.</p></li>
+    <li><span class="d">Aug 2023 – Oct 2023 · Pune</span><h3>Senior Software Engineer, LTIMindtree</h3><p>Built a real-time React analytics dashboard serving 1,000+ concurrent users.</p></li>
+    <li><span class="d">Oct 2020 – Aug 2023 · Pune</span><h3>Software Engineer, LTIMindtree</h3><p>Raised user engagement by 30%, built Node.js APIs with role-based access, cut deployment errors by 40%, and mentored junior engineers.</p></li>
+  </ol>
+  <h2 style="margin-top:40px;font-size:clamp(26px,3vw,34px)">Recognition</h2>
+  <div class="aw">
+    <div><b>People's Choice Award</b><span>AI Support Automation Agent, Jade Global, 2026</span></div>
+    <div><b>Customer Champion Award</b><span>Annual award FY24, Jade Global</span></div>
+    <div><b>Jade Steadfast Award</b><span>Quarterly award, Jade Global, 2024</span></div>
+    <div><b>GoMX Award of Excellence</b><span>LTIMindtree, 2022</span></div>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--rose);color:var(--bg)}
+#contact h2{font-size:clamp(36px,5.5vw,68px)}
+#contact p{font-size:18px;max-width:38em;margin:0 0 28px}
+#contact .btn{border-color:var(--bg);color:var(--bg)}
+#contact .btn.p{background:var(--bg);color:var(--ink)}
+footer{background:var(--bg);color:var(--mute);font-size:14px;padding:24px 0}
+</style>
+<section id="contact"><div class="wrap">
+  <h2>Let's build something that ships.</h2>
+  <p>Open to GenAI, AI engineer and forward deployed engineer roles. Based in Pune, open to relocation and remote. Email me at <b>varad.edke1803@gmail.com</b>.</p>
+  <div class="btns">
+    <a class="btn p" href="mailto:varad.edke1803@gmail.com">Email me</a>
+    <a class="btn" href="https://linkedin.com/in/varad-edke" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/justvarad123" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="Varad_Edke_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Varad Edke · Built with Three.js</div></footer>
+
+<script>
+{
+const P=[
+ {id:"support",kind:"Production · Jade Global",t:"AI Support Automation Agent",d:"Agentic support system: the LLM retrieves context with RAG, calls Freshdesk APIs as tools and drafts resolutions, orchestrated in Node.js. Cut average ticket resolution time and won the company-wide People's Choice Award.",tags:["RAG","Tool calling","Vector search","Node.js"]},
+ {id:"agentops",kind:"Building now",t:"AgentOps",d:"A multi-tenant platform to deploy AI agents imported from GitHub and Hugging Face, with governance, observability, automatic failure detection and fixes, automated testing and AI-driven root-cause analysis.",tags:["Agent governance","Observability","Claude API","Docker"]},
+ {id:"moviepulse",kind:"Building now",t:"MoviePulse",d:"An AI growth platform for Indian cinema that helps producers and distributors plan marketing budgets, find city-level opportunities and convert audiences, using real TMDB, YouTube and Google Trends data.",tags:["Next.js","PostgreSQL","Claude API","Data pipelines"],gh:"https://github.com/justvarad123/MoviePulse"},
+ {id:"kanverse",kind:"Production · Jade Global",t:"Kanverse.ai IDP",d:"LLM-powered features inside an enterprise document processing platform: prompt engineering, RAG and tool use in extraction workflows, with long-running results streamed live to reviewers.",tags:["Document AI","Streaming","Enterprise","Security"]},
+ {id:"standley",kind:"Personal project · Live demo",t:"STANDLEY Voice Delegate",d:"A voice agent on the Gemini API that transcribes conversations, creates action-item checklists and answers live questions, grounded in the team's own Q&A content and Google Calendar.",tags:["Gemini","Voice","Context engineering","OAuth"],gh:"https://github.com/justvarad123/standley"},
+ {id:"orquestra",kind:"Project",t:"Orquestra",d:"Enterprise ticket automation with RAG-based root-cause analysis: vector retrieval over past tickets and knowledge, model integration and workflow orchestration.",tags:["RAG","RCA","Workflows"],gh:"https://github.com/justvarad123/Orquestra"},
+ {id:"rca",kind:"Project",t:"RCA Predictor",d:"Predicts likely root causes for new tickets using embeddings of past tickets and cosine-similarity search, with sentiment-based risk scoring to flag high-priority issues early.",tags:["Embeddings","Similarity search","Risk scoring"],gh:"https://github.com/justvarad123/RCA-Predictor"}
+];
+const S=[
+ ["Agentic AI","Agentic workflows, tool calling, MCP, multi-step and multi-agent orchestration, LangChain, Gemini and Claude APIs, streaming responses (SSE)"],
+ ["Context engineering","RAG pipelines, embeddings and vector search, retrieval over knowledge bases, prompt engineering, grounding models in domain data"],
+ ["Production","Evaluation and quality gates, OAuth 2.0, JWT, role-based access, secrets isolation, Docker, CI/CD, Azure, Kubernetes basics"],
+ ["Languages","Python, TypeScript, JavaScript, SQL"],
+ ["Full stack","React, Next.js, Node.js, Express, NestJS, REST, GraphQL, PostgreSQL, MongoDB, micro-frontends"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cardHTML=p=>`<small>${esc(p.kind)}</small><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${p.gh?`<a href="${esc(p.gh)}" target="_blank" rel="noopener">View on GitHub →</a>`:""}`;
+document.getElementById("grid").innerHTML=P.map(p=>`<article class="proj"><small>${esc(p.kind)}</small><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="lk">${p.gh?`<a href="${esc(p.gh)}" target="_blank" rel="noopener">GitHub →</a>`:""}</div></article>`).join("");
+document.getElementById("rows").innerHTML=S.map(([a,b])=>`<div class="row"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+
+const cv=document.getElementById("dna"),card=document.getElementById("card"),hero=cv.parentElement;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function start(){
+ if(!window.THREE){cv.style.display="none";return}
+ const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);cam.position.set(0,0,16);
+ const root=new T.Group(),helix=new T.Group();root.add(helix);scene.add(root);
+ const dot=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d"),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,"#fff");r.addColorStop(.25,"#ffffffcc");r.addColorStop(1,"#fff0");g.fillStyle=r;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+ const N=44,TURNS=2.6,H=14,RAD=2.2,pos=i=>{const f=i/(N-1),a=f*TURNS*Math.PI*2,y=(f-.5)*H;return[a,y]};
+ // strands as dense glowing points
+ const strand=(off,col)=>{const pts=[];for(let k=0;k<=600;k++){const f=k/600,a=f*TURNS*Math.PI*2+off,y=(f-.5)*H;pts.push(RAD*Math.cos(a),y,RAD*Math.sin(a))}
+  const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pts,3));
+  return new T.Points(g,new T.PointsMaterial({size:.22,map:dot,color:col,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.9}))};
+ helix.add(strand(0,0xff8fa3),strand(Math.PI,0x8f7aa8));
+ // rungs
+ const rp=[];for(let i=0;i<N;i++){const[a,y]=pos(i);rp.push(RAD*Math.cos(a),y,RAD*Math.sin(a),RAD*Math.cos(a+Math.PI),y,RAD*Math.sin(a+Math.PI))}
+ const rg=new T.BufferGeometry();rg.setAttribute("position",new T.Float32BufferAttribute(rp,3));
+ helix.add(new T.LineSegments(rg,new T.LineBasicMaterial({color:0xb9a8c4,transparent:true,opacity:.22})));
+ // floating dust
+ const dp=[];for(let i=0;i<260;i++)dp.push((Math.random()-.5)*26,(Math.random()-.5)*18,(Math.random()-.5)*14);
+ const dg=new T.BufferGeometry();dg.setAttribute("position",new T.Float32BufferAttribute(dp,3));
+ scene.add(new T.Points(dg,new T.PointsMaterial({size:.08,map:dot,color:0xb9a8c4,transparent:true,opacity:.5,depthWrite:false})));
+ // project nodes on rungs
+ const nodes=[],hits=[];
+ P.forEach((p,k)=>{const i=Math.round(4+k*(N-9)/(P.length-1)),[a,y]=pos(i),side=k%2?Math.PI:0;
+  const v=new T.Vector3(RAD*Math.cos(a+side),y,RAD*Math.sin(a+side));
+  const m=new T.Mesh(new T.SphereGeometry(.26,24,24),new T.MeshBasicMaterial({color:0xffffff}));m.position.copy(v);
+  const halo=new T.Sprite(new T.SpriteMaterial({map:dot,color:0xff8fa3,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));halo.scale.set(1.6,1.6,1);m.add(halo);
+  const hit=new T.Mesh(new T.SphereGeometry(.7,8,8),new T.MeshBasicMaterial({visible:false}));hit.position.copy(v);hit.userData.k=k;
+  helix.add(m,hit);nodes.push({m,halo,p,s:1});hits.push(hit)});
+ let W=1,Hh=1,mobile=false;
+ const size=()=>{W=cv.clientWidth;Hh=cv.clientHeight;mobile=W<860;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix();
+  root.position.set(mobile?0:4.2,0,0);root.scale.setScalar(mobile?.62:1);hint.textContent=(mobile?'Tap':'Hover')+' a glowing point to open a project'};
+ const hint=document.querySelector('.hint span');const ro=new ResizeObserver(size);ro.observe(cv);size();
+ const ray=new T.Raycaster(),mp=new T.Vector2(9,9);let hover=-1,pinned=-1,over=false,hideT=0,px=0,py=0;
+ const showCard=k=>{const n=nodes[k];card.innerHTML=cardHTML(n.p);card.classList.add("on");place(k)};
+ const place=k=>{const v=new T.Vector3();nodes[k].m.getWorldPosition(v);v.project(cam);
+  let x=(v.x+1)/2*W,y=(1-v.y)/2*Hh,cw=card.offsetWidth,ch=card.offsetHeight;
+  const oy=cv.offsetTop;x=x+24+cw>W-12?x-24-cw:x+24;y=Math.max(76,Math.min(oy+Hh-ch-12,oy+y-ch/2));if(mobile){x=(W-cw)/2;y=Math.max(76,oy+Hh-ch-16)}
+  card.style.left=x+"px";card.style.top=y+"px"};
+ const hide=()=>{clearTimeout(hideT);hideT=setTimeout(()=>{if(!over&&hover<0&&pinned<0)card.classList.remove("on")},220)};
+ card.addEventListener("pointerenter",()=>{over=true});card.addEventListener("pointerleave",()=>{over=false;hide()});
+ const pick=e=>{const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(hits)[0];return h?h.object.userData.k:-1};
+ hero.addEventListener("pointermove",e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;if(e.pointerType!=="mouse")return;
+  if(card.contains(e.target))return;const k=pick(e);if(k!==hover){hover=k;cv.style.cursor=k>=0?"pointer":"grab";if(k>=0){pinned=-1;showCard(k)}else hide()}});
+ cv.addEventListener("click",e=>{const k=pick(e);if(k>=0){pinned=k;showCard(k)}else{pinned=-1;hover=-1;hide()}});
+ // drag to spin
+ let drag=false,lx=0,vel=0;
+ cv.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX});addEventListener("pointerup",()=>{drag=false});
+ addEventListener("pointermove",e=>{if(drag){vel=(e.clientX-lx)*.004;helix.rotation.y+=vel;lx=e.clientX}});
+ addEventListener("keydown",e=>{if(e.key==="Escape"){pinned=-1;hover=-1;over=false;hide()}});
+ let speed=reduce?.0008:.0045,t=0,vis=true;
+ new IntersectionObserver(([en])=>{vis=en.isIntersecting}).observe(hero);
+ const loop=()=>{requestAnimationFrame(loop);if(!vis)return;t+=.016;
+  const active=pinned>=0?pinned:hover,target=active>=0?0:(reduce?.0008:.0045);speed+=(target-speed)*.08;
+  if(!drag){helix.rotation.y+=speed+vel;vel*=.94}
+  root.rotation.z=-.32+py*.08;root.rotation.x=px*.12;
+  nodes.forEach((n,k)=>{const want=k===active?1.7:1+.08*Math.sin(t*2+k);n.s+=(want-n.s)*.15;n.m.scale.setScalar(n.s);n.halo.material.opacity=k===active?1:.75});
+  if(active>=0&&card.classList.contains("on"))place(active);
+  R.render(scene,cam)};
+ loop();
+}
+const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";s.onload=start;s.onerror=()=>{cv.style.display="none"};document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
